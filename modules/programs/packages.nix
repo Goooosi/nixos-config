@@ -9,7 +9,6 @@
         spellcheck = true;
       };
     };
-
     home.packages = with pkgs; [
       btop
       firefox
@@ -26,8 +25,14 @@
       lazygit
       librewolf
       fastfetch
+<<<<<<< HEAD:modules/programs/packages.nix
       inputs.sony-headphones-client.packages.${pkgs.stdenv.hostPlatform.system}.default
       rnote
+=======
+      android-studio
+      android-tools
+      # (pkgs.callPackage ../../pkgs/sony-headphones.nix { })
+>>>>>>> 91014f0 (e):modules/homeManager/packages.nix
     ];
   };
 }

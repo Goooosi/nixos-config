@@ -13,7 +13,7 @@ top@{ inputs, ... }:
         acer-battery
       ])
       ++ [ ./_acer/hardware-configuration.nix ];
-
+    # hardware.facter.reportPath = ./_acer/facter.json;
     services.acer-battery.enable = true;
 
     system.stateVersion = "26.05";

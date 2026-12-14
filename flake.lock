@@ -65,11 +65,19 @@
         ]
       },
       "locked": {
+<<<<<<< HEAD
         "lastModified": 1797138132,
         "narHash": "sha256-Pxvay1c8AFqkWxksNkV3MF1vt8HlNSbP+hqBeVnub4U=",
         "owner": "nix-community",
         "repo": "home-manager",
         "rev": "e07373d2912055ee814b53067971ab098ac153d6",
+=======
+        "lastModified": 1796790674,
+        "narHash": "sha256-QaGnMLLsQ5OAAZmbvCPVN3gzJbgQKctlXnc/ObujPvY=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "24e60be4c1e46ad242ef55631be1eabcb5f4065e",
+>>>>>>> 91014f0 (e)
         "type": "github"
       },
       "original": {
@@ -102,11 +110,19 @@
         "scenefx": "scenefx"
       },
       "locked": {
+<<<<<<< HEAD
         "lastModified": 1797136078,
         "narHash": "sha256-U71WNNCh9/ytBsvY7gpww+AjUCbLPWyzxxPNyPMHktY=",
         "owner": "mangowm",
         "repo": "mango",
         "rev": "a91b7667927b3337bc7afa0d2c55cdc2177ca624",
+=======
+        "lastModified": 1796992441,
+        "narHash": "sha256-Q1FWH+g1kbeuG9mwS4gREBpPq9xXkBEAE/TWdzbQxMM=",
+        "owner": "mangowm",
+        "repo": "mango",
+        "rev": "cec51465f3d62775db8d981da7e7fbbd339ee9da",
+>>>>>>> 91014f0 (e)
         "type": "github"
       },
       "original": {
@@ -179,11 +195,19 @@
     },
     "nixpkgs_2": {
       "locked": {
+<<<<<<< HEAD
         "lastModified": 1796840808,
         "narHash": "sha256-/BtPGTioJrhfoKmAmXocXl74Wx/yhWGm0HCiJ/Fvmmk=",
         "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
         "type": "tarball",
         "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1139489.a349d4b3ce42/nixexprs.tar.zst"
+=======
+        "lastModified": 1796087880,
+        "narHash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4=",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1133805.c555305170f8/nixexprs.tar.zst"
+>>>>>>> 91014f0 (e)
       },
       "original": {
         "type": "tarball",
@@ -227,11 +251,19 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
+<<<<<<< HEAD
         "lastModified": 1797207886,
         "narHash": "sha256-h87sRh52lykHsCO/3r/euqMX634r8rxiu6P1q7ixHKg=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
         "rev": "000f661151dc0d79cca0be17c06b11d76bc04870",
+=======
+        "lastModified": 1797000290,
+        "narHash": "sha256-lGKGB5CyLk3bHY/HghTg3VncMJrftCNPpYCdy0LvlH4=",
+        "owner": "noctalia-dev",
+        "repo": "noctalia",
+        "rev": "52bfe4476b657a7ae912ed6de579edc116ef35dc",
+>>>>>>> 91014f0 (e)
         "type": "github"
       },
       "original": {

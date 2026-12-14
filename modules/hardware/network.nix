@@ -1,7 +1,12 @@
 { ... }:
 {
-  flake.modules.nixos.network = { config, ... }: {
-    networking.networkmanager.enable = true;
+  flake.modules.nixos.network = { config, pkgs, ... }: {
+    networking.networkmanager = {
+      enable = true;
+      plugins = [
+        pkgs.networkmanager-openvpn
+      ];
+    };
     hardware.bluetooth.enable = true;
     networking.nftables.enable = true;
 
