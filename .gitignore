@@ -14,5 +14,4 @@ secrets/
 *.key
 id_rsa
 id_ed25519
-
 font-size.conf

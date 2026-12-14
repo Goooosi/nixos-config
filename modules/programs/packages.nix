@@ -1,4 +1,4 @@
-{ ... }: {
+{ inputs, ... }: {
   flake.modules.homeManager.packages = { pkgs, ... }: {
 
     programs.obsidian = {
@@ -26,7 +26,8 @@
       lazygit
       librewolf
       fastfetch
-      (pkgs.callPackage ../../pkgs/sony-headphones.nix { })
+      inputs.sony-headphones-client.packages.${pkgs.stdenv.hostPlatform.system}.default
+      rnote
     ];
   };
 }

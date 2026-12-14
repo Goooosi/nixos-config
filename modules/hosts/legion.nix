@@ -10,16 +10,15 @@ in
   flake.modules.nixos.legion = {
     imports =
       (with inputs.self.modules.nixos; [
-        base
-        zi
+        base 
         audio
+        guitar
         game
         nvidia
         legion-fan-curve
-        flatpak
       ])
       ++ [
-        ./_legion/hardware-configuration.nix
+        # ./_legion/hardware-configuration.nix
         inputs.nix-flatpak.nixosModules.nix-flatpak
       ];
 
@@ -32,6 +31,22 @@ in
         "fr.handbrake.ghb"
       ];
     };
+    hardware.facter.enable = true;
+    hardware.facter.reportPath = ./_legion/facter.json;
+    fileSystems."/" = {
+      device = "/dev/disk/by-uuid/3d506471-8e02-44c9-9026-c54c3501ad60";
+      fsType = "ext4";
+    };
+
+    fileSystems."/boot" = {
+      device = "/dev/disk/by-uuid/F84B-A505";
+      fsType = "vfat";
+      options = [
+        "fmask=0077"
+        "dmask=0077"
+      ];
+    };
+
     system.stateVersion = "26.05";
     networking.hostName = "legion";
   };

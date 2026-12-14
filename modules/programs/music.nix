@@ -6,7 +6,6 @@
       alsa-scarlett-gui
       calf
       lsp-plugins
-      easyeffects
       pavucontrol
       alsa-utils
       alsa-tools

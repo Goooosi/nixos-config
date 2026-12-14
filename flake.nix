@@ -23,6 +23,8 @@
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:denful/import-tree";
+    sony-headphones-client.url = "github:Goooosi/SonyHeadphonesClient-flake";
+    umbreon-qylock.url = "github:Goooosi/umbreon-qylock";
   };
 
   outputs =

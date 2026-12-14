@@ -18,6 +18,7 @@ input {
 
             // For example:
             layout "us,ru"
+            variant ",phonetic"
             options "grp:alt_space_toggle"
 
             // If this section is empty, niri will fetch xkb settings

@@ -26,6 +26,7 @@ top@{ inputs, ... }:
           computerActivateLarp = "nix-shell -p cmatrix --run cmatrix";
           deleteGeneration = "sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations $(sudo nix-env --profile /nix/var/nix/profiles/system --list-generations | head -n -10 | awk '{print $1}')";
           listGenerations = "nixos-rebuild list-generations";
+          ls = "ls --color=auto";
         };
 
         initContent = ''
