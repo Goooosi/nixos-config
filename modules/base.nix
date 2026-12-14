@@ -19,24 +19,28 @@
       "flakes"
     ];
     # all modules
-    imports = with inputs.self.modules.nixos; [
-      boot
-      hardware
-      network
-      tailscale
-      power
-      buildCache
-      fonts
-      misc
-      appImage
-      flatpak
-      nix-unpatched-binaries
-      wm
-      zi
-      home-manager
-      shell
-      portals
-    ] ++ [ inputs.umbreon-qylock.nixosModules.default ];
+    imports =
+      with inputs.self.modules.nixos;
+      [
+        boot
+        hardware
+        network
+        tailscale
+        power
+        buildCache
+        fonts
+        misc
+        appImage
+        flatpak
+        nix-unpatched-binaries
+        wm
+        zi
+        home-manager
+        shell
+        portals
+        gtk
+      ]
+      ++ [ inputs.umbreon-qylock.nixosModules.default ];
     system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
   };
 }

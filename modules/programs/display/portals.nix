@@ -1,7 +1,7 @@
 { ... }:
 {
- flake.modules.nixos.portals = { pkgs, lib, ... }: {
-       xdg.portal = {
+  flake.modules.nixos.portals = { pkgs, lib, ... }: {
+    xdg.portal = {
       enable = true;
       wlr.enable = true;
       extraPortals = [
@@ -24,5 +24,6 @@
           ];
         };
       };
-    };};
+    };
+  };
 }

@@ -4,7 +4,6 @@ let
 in
 {
   flake.modules.nixos.zi = {
-    imports = [ inputs.self.modules.nixos.home-manager ];
 
     users.users.${user} = {
       isNormalUser = true;

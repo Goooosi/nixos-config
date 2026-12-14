@@ -10,7 +10,7 @@ in
   flake.modules.nixos.legion = {
     imports =
       (with inputs.self.modules.nixos; [
-        base 
+        base
         audio
         guitar
         game
