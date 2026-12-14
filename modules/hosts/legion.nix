@@ -19,7 +19,6 @@ in
       ])
       ++ [
         # ./_legion/hardware-configuration.nix
-        inputs.nix-flatpak.nixosModules.nix-flatpak
       ];
 
     home-manager.users.${user}.imports = [ inputs.self.modules.homeManager.music ];
