@@ -24,7 +24,6 @@ in
       zsh
       packages
       neovim
-      no-noctalia
     ];
 
     home.stateVersion = "26.05";

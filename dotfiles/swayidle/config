@@ -1,8 +1,0 @@
-timeout 180 "mmsg dispatch sleep_monitor,.*" resume "mmsg dispatch wakeup_monitor,.*" 
-
-timeout 300 "swaylock -f"
-
-timeout 600 "systemctl suspend"
-
-before-sleep "swaylock -f"
-

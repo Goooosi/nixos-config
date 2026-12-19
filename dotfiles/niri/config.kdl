@@ -150,7 +150,7 @@ output "eDP-2" {
 layout {
     // Set gaps around windows in logical pixels.
     gaps 20
-
+    background-color "transparent"
     // When to center a column when changing focus, options are:
     // - "never", default behavior, focusing an off-screen column will keep at the left
     //   or right edge of the screen.
@@ -263,8 +263,7 @@ layout {
         // However, instead you may want to set prefer-no-csd and/or
         // geometry-corner-radius. Then, niri will know the corner radius and
         // draw the shadow correctly, without having to draw it behind the
-        // window. These will also remove client-side shadows if the window
-        // draws any.
+        // window. These will also remove client-side shadows if the wintrue       // draws any.
         //
         // draw-behind-window true
 
@@ -396,6 +395,10 @@ layer-rule {
     blur false
     xray false
     }
+}
+layer-rule {
+  match namespace="^noctalia-wallpaper"
+  place-within-backdrop true
 }
 
 window-rule {

@@ -11,14 +11,7 @@ top@{ ... }:
         "nvim"
         "kitty"
         "noctalia"
-        "mango"
-        "tofi"
-        "mako"
-        "swaylock"
-        "swayidle"
-        "waybar"
         "fastfetch"
-        "swayosd"
       ];
     in
     {
