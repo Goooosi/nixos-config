@@ -3,7 +3,7 @@ let
   user = top.config.flake.meta.username;
 in
 {
-  flake.modules.nixos.zi = {
+  flake.modules.nixos.${user} = {
 
     users.users.${user} = {
       isNormalUser = true;
@@ -13,10 +13,10 @@ in
       ];
     };
 
-    home-manager.users.${user}.imports = [ inputs.self.modules.homeManager.zi ];
+    home-manager.users.${user}.imports = [ inputs.self.modules.homeManager.${user} ];
   };
 
-  flake.modules.homeManager.zi = {
+  flake.modules.homeManager.${user} = {
     imports = with inputs.self.modules.homeManager; [
       desktop
       dotfiles
@@ -24,6 +24,7 @@ in
       zsh
       packages
       neovim
+      defaultBrowser 
     ];
 
     home.stateVersion = "26.05";
