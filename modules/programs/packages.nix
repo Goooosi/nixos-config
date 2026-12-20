@@ -1,6 +1,11 @@
 { inputs, ... }: {
   flake.modules.homeManager.packages = { pkgs, ... }: {
-
+    imports = [ inputs.SonyHeadphonesClient.homeModules.default ];
+    programs.SonyHeadphonesClient = {
+      enable = true;
+      pauseMediaOnRemove = true;
+      mpris.enable = true;
+    };
     programs.obsidian = {
       enable = true;
       vaults.notes.target = "Documents/Obsidian";
@@ -9,6 +14,7 @@
         spellcheck = true;
       };
     };
+    services.mpris-proxy.enable = true;
     home.packages = with pkgs; [
       btop
       firefox
@@ -25,7 +31,6 @@
       lazygit
       librewolf
       fastfetch
-      inputs.sony-headphones-client.packages.${pkgs.stdenv.hostPlatform.system}.default
       rnote
       android-studio
       android-tools

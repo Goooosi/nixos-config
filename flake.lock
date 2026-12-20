@@ -1,5 +1,23 @@
 {
   "nodes": {
+    "SonyHeadphonesClient": {
+      "inputs": {
+        "nixpkgs": "nixpkgs"
+      },
+      "locked": {
+        "lastModified": 1797799984,
+        "narHash": "sha256-ZnWtw2iOByuUJkmla05w/2pEl5Znjf/URObS7LkHrWA=",
+        "owner": "Goooosi",
+        "repo": "SonyHeadphonesClient-flake",
+        "rev": "815c36e1f85f68a4d03692cc68b2eb9abe1d28ac",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Goooosi",
+        "repo": "SonyHeadphonesClient-flake",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib"
@@ -71,16 +89,16 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
-        "owner": "nixos",
+        "lastModified": 1797493581,
+        "narHash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
+        "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
         "type": "github"
       },
       "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -103,6 +121,22 @@
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
+        "lastModified": 1797460341,
         "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
         "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "tarball",
@@ -111,22 +145,6 @@
       "original": {
         "type": "tarball",
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
-      }
-    },
-    "nixpkgs_3": {
-      "locked": {
-        "lastModified": 1797024251,
-        "narHash": "sha256-9VCZAHS3oQT7vzDKhjNkBHUmtvBx/83xRaDsR0+qYyc=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "5845f98838c97f955775009bea141c8e442b692c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixpkgs-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
       }
     },
     "nixpkgs_4": {
@@ -147,14 +165,14 @@
     },
     "noctalia": {
       "inputs": {
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1797738571,
-        "narHash": "sha256-3rsxf9RMT83xoTpGUaNhBeRTQ+pQWPjit889UEHBVxU=",
+        "lastModified": 1797793478,
+        "narHash": "sha256-nGXTmXryp3BAT0o1+9aIglZamMt4WvRBkyfuPrqsJdA=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "1e839fb8884973ca91afc80d9cb0f27478c8b87a",
+        "rev": "8d0b311c9200c1e0aa4df0c62c4e2a88c406c93c",
         "type": "github"
       },
       "original": {
@@ -166,34 +184,16 @@
     },
     "root": {
       "inputs": {
+        "SonyHeadphonesClient": "SonyHeadphonesClient",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
         "nix-flatpak": "nix-flatpak",
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": "nixpkgs_2",
         "noctalia": "noctalia",
-        "sony-headphones-client": "sony-headphones-client",
         "spicetify-nix": "spicetify-nix",
         "umbreon-qylock": "umbreon-qylock",
         "wayfreeze": "wayfreeze"
-      }
-    },
-    "sony-headphones-client": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_3"
-      },
-      "locked": {
-        "lastModified": 1797704892,
-        "narHash": "sha256-OfT+cOI/O8H3pjlfjz2lniI3jtSwdbeK0fUP9N4n6S8=",
-        "owner": "Goooosi",
-        "repo": "SonyHeadphonesClient-flake",
-        "rev": "73cfe80f7a6b10878cd66c9a1bd55a5db828303c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Goooosi",
-        "repo": "SonyHeadphonesClient-flake",
-        "type": "github"
       }
     },
     "spicetify-nix": {

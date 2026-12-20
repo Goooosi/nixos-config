@@ -24,7 +24,7 @@ in
       zsh
       packages
       neovim
-      defaultBrowser 
+      defaultBrowser
     ];
 
     home.stateVersion = "26.05";

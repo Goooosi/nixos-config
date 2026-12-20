@@ -10,10 +10,10 @@ return {
   },
   { 
     "nvim-treesitter/nvim-treesitter", 
-    branch = "master", 
+    branch = "main", 
     build = ":TSUpdate",
     config = function()
-      require("nvim-treesitter.configs").setup({
+      require("nvim-treesitter").setup({
         ensure_installed = { "lua", "nix", "python", "bash", "typescript", "tsx" },
         highlight = { enable = true },
       })
