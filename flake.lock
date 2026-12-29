@@ -43,6 +43,7 @@
         ]
       },
       "locked": {
+
         "lastModified": 1798411770,
         "narHash": "sha256-Fq6dx5k1qIfEomYQ8AI6b6bGb654LTu9h2vHEw7RZeE=",
         "owner": "nix-community",

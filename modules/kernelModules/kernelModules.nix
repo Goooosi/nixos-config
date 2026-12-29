@@ -1,40 +1,15 @@
 { ... }:
 {
+
   flake.modules.nixos.acer-battery =
+    { config, lib, ... }:
     {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
-    let
-      cfg = config.services.acer-battery;
-      kernelPkgs = config.boot.kernelPackages;
+      options.services.acer-battery.enable =
+        lib.mkEnableOption "Acer 80% Battery Charge Limit Support";
 
-      acer-wmi-battery = kernelPkgs.acer-wmi-battery.overrideAttrs (old: {
-        nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.pahole ];
-
-        preInstall = (old.preInstall or "") + ''
-          ${lib.getExe pkgs.kmodigest} acer-wmi-battery.ko
-        '';
-
-        postInstall = (old.postInstall or "") + ''
-          mkdir -p $out/lib/modules/${kernelPkgs.kernel.modDirVersion}/kernel/drivers/platform/x86
-          install -Dm444 acer-wmi-battery.ko.cer $out/lib/modules/${kernelPkgs.kernel.modDirVersion}/kernel/drivers/platform/x86/acer-wmi-battery.ko.cer
-        '';
-      });
-    in
-    {
-      options.services.acer-battery = {
-        enable = lib.mkEnableOption "Acer 80% Battery Charge Limit Support";
-      };
-
-      config = lib.mkIf cfg.enable {
-        boot.extraModulePackages = [ acer-wmi-battery ];
+      config = lib.mkIf config.services.acer-battery.enable {
         boot.kernelModules = [ "acer-wmi-battery" ];
-        boot.extraModprobeConfig = ''
-          options acer-wmi-battery enable_health_mode=1
-        '';
+        services.upower.enable = true;
       };
     };
 flake.modules.nixos.legion-fan-curve =

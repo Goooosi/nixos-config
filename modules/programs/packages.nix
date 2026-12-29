@@ -22,7 +22,7 @@
       mpv
       nautilus
       postman
-(pkgs.proton-vpn.overrideAttrs (_: {
+      (pkgs.proton-vpn.overrideAttrs (_: {
   dontCheckPythonMetadata = true;
 }))
       resources
