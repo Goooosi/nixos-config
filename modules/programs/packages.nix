@@ -23,8 +23,8 @@
       nautilus
       postman
       (pkgs.proton-vpn.overrideAttrs (_: {
-  dontCheckPythonMetadata = true;
-}))
+        dontCheckPythonMetadata = true;
+      }))
       resources
       usbimager
       vesktop
