@@ -37,48 +37,51 @@
         '';
       };
     };
-  flake.modules.nixos.legion-fan-curve =
-    {
-      config,
-      pkgs,
-      lib,
-      ...
-    }:
-    {
-      environment.systemPackages = [ pkgs.lenovo-legion ];
-      boot.kernelModules = [ "lenovo-legion" ];
-      boot.extraModulePackages = [
-        (config.boot.kernelPackages.lenovo-legion-module.overrideAttrs (old: {
-          postInstall = (old.postInstall or "") + ''
-            for ko in $out/lib/modules/*/kernel/drivers/platform/x86/legion-laptop.ko; do
-              ${lib.getExe pkgs.kmodigest} "$ko"
-            done
-          '';
-        }))
-      ];
+flake.modules.nixos.legion-fan-curve =
+  {
+    config,
+    pkgs,
+    lib,
+    ...
+  }:
+  let
+    lenovo-legion = pkgs.lenovo-legion.overrideAttrs (_: {
+      dontCheckPythonMetadata = true;
+    });
+    legion_cli = lib.getExe' lenovo-legion "legion_cli";
+    curveFile = ./legion-fan-curve.yaml;
+  in
+  {
+    environment.systemPackages = [ lenovo-legion ];
+    boot.kernelModules = [ "legion-laptop" ];
+    boot.extraModulePackages = [
+      (config.boot.kernelPackages.lenovo-legion-module.overrideAttrs (old: {
+        postInstall = (old.postInstall or "") + ''
+          for ko in $out/lib/modules/*/kernel/drivers/platform/x86/legion-laptop.ko; do
+            ${lib.getExe pkgs.kmodigest} "$ko"
+          done
+        '';
+      }))
+    ];
 
-      systemd.services.lenovo-legion-fancurve =
-        let
-          curveFile = ./legion-fan-curve.yaml;
-        in
-        {
-          description = "Apply custom hardware fan curve for Lenovo Legion";
-          wantedBy = [ "multi-user.target" ];
-          after = [ "basic.target" ];
-          path = with pkgs; [
-            bash
-            coreutils
-          ];
-          serviceConfig = {
-            Type = "oneshot";
-            RemainAfterExit = true;
-          };
-          script = ''
-            ${pkgs.lenovo-legion}/bin/legion_cli lockfancontroller-disable
-            ${pkgs.lenovo-legion}/bin/legion_cli fan-unlock-enable || true
-            ${pkgs.lenovo-legion}/bin/legion_cli fancurve-write-file-to-hw ${curveFile} 
-          '';
-        };
+    systemd.services.lenovo-legion-fancurve = {
+      path = with pkgs; [
+  bash
+  coreutils
+];
+      description = "Apply custom hardware fan curve for Lenovo Legion";
+      wantedBy = [ "multi-user.target" ];
+      after = [ "systemd-modules-load.service" ];
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+      };
+      script = ''
+        ${legion_cli} lockfancontroller-disable
+        ${legion_cli} fan-unlock-enable || true
+        ${legion_cli} fancurve-write-file-to-hw ${curveFile}
+      '';
     };
+  };
 
 }

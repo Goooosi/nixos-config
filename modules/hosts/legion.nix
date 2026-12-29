@@ -20,8 +20,13 @@ in
       ++ [
         # ./_legion/hardware-configuration.nix
       ];
-
-    home-manager.users.${user}.imports = [ inputs.self.modules.homeManager.music ];
+    home-manager.users.${user}.imports = (
+      with inputs.self.modules.homeManager;
+      [
+        music
+        game
+      ]
+    );
 
     services.flatpak = {
       packages = [
